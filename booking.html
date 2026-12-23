@@ -30,15 +30,16 @@
             <h1 style="color: var(--primary-color);">Book Your Session</h1>
             <p>Send an inquiry below and I’ll usually reply within 48 hours to discuss your vision, access needs, availability, and possible locations. Sending this form does not reserve a date or create a booking.</p>
             
-            <form id="booking-form" action="https://formspree.io/f/xjyrpeba" method="post">
+            <form id="booking-form" class="booking-form" action="https://formspree.io/f/xjyrpeba" method="post">
                 <label for="name">Full Name:</label>
-                <input type="text" id="name" name="name" required>
+                <input type="text" id="name" name="name" autocomplete="name" required>
 
                 <label for="pronouns">Name to use or pronouns (optional):</label>
                 <input type="text" id="pronouns" name="pronouns" autocomplete="off">
                 
                 <label for="email">Email Address:</label>
-                <input type="email" id="email" name="email" required>
+                <input type="email" id="email" name="email" autocomplete="email" aria-describedby="email-feedback" required>
+                <p id="email-feedback" class="field-feedback" aria-live="polite"></p>
                 
                 <label for="service">Interested Service:</label>
                 <select id="service" name="service">
@@ -49,7 +50,8 @@
                 </select>
 
                 <label for="date">Preferred Date:</label>
-                <input type="date" id="date" name="date" required>
+                <input type="date" id="date" name="date" aria-describedby="date-help" required>
+                <p id="date-help" class="field-help">Select a date at least three weeks from today.</p>
 
                 <label for="location">Desired Location (e.g., park name, vineyard, or address):</label>
                 <input type="text" id="location" name="location" required placeholder="Enter the specific location in Sonoma County">
@@ -60,13 +62,13 @@
                 <label for="access-needs">Access, sensory, or communication preferences (optional):</label>
                 <textarea id="access-needs" name="access-needs" rows="3" placeholder="Share only what would help us plan. No diagnosis or explanation is needed."></textarea>
 
-                <div style="margin-bottom: 1.5rem; font-size: 0.9rem; padding: 1rem; border: 1px solid var(--border-color); border-radius: 8px; background-color: var(--card-bg);">
-                    <strong style="color: var(--primary-color);">Access and location:</strong><br>
+                <div class="form-note">
+                    <strong>Access and location</strong>
                     I work within Sonoma County at locations I can reach by walking, bicycle, or public transportation. Please suggest a location or transit-accessible area; we’ll confirm that the route, site access, and any permits work before booking. You’re welcome to share access needs or communication preferences, but don’t need to disclose a diagnosis.
                 </div>
 
-                <div style="margin-bottom: 1.5rem; font-size: 0.9rem; padding: 1rem; border: 1px solid var(--border-color); border-radius: 8px; background-color: var(--card-bg);">
-                    <strong style="color: var(--primary-color);">Booking policy:</strong><br>
+                <div class="form-note">
+                    <strong>Booking policy</strong>
                     Requests must be made at least three weeks ahead. A date is confirmed only after we agree to the session details in writing by email; no deposit is requested or accepted before then. The written agreement will cover the price, any payment or retainer, cancellation/rescheduling terms, included images, and delivery timing. If I need to change an outdoor session because conditions or access are unsafe or impractical, I’ll discuss another location or date without an added rescheduling fee. RAW or unedited files are not included unless we expressly agree in writing. See the <a href="terms.html#booking-policy">full booking terms</a> and <a href="privacy.html">Privacy Policy</a>.
                 </div>
 

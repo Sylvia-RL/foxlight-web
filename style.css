@@ -9,6 +9,8 @@
     --nav-bg: #fdf0d5;
     --border-color: #d3c6a7;
     --transition-speed: 0.3s;
+    --field-error-color: #b42318;
+    --field-success-color: #287a3d;
 }
 
 [data-theme="dark"] {
@@ -22,6 +24,8 @@
     --nav-bg: #1e1e2e;
     --border-color: #45475a;
     --transition-speed: 0.3s;
+    --field-error-color: #f38ba8;
+    --field-success-color: #a6e3a1;
 }
 
 * {
@@ -230,6 +234,20 @@ form {
     margin: 0 auto;
 }
 
+.booking-form {
+    gap: 0.15rem;
+    padding: clamp(1rem, 3vw, 2rem);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background-color: var(--card-bg);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.booking-form label {
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+}
+
 input, textarea, select {
     margin-bottom: 1rem;
     padding: 12px;
@@ -238,6 +256,59 @@ input, textarea, select {
     background-color: var(--card-bg);
     color: var(--text-color);
     font-size: 1rem;
+}
+
+.booking-form input:focus-visible,
+.booking-form textarea:focus-visible,
+.booking-form select:focus-visible {
+    outline: 3px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+.booking-form input.is-invalid {
+    border-color: var(--field-error-color);
+}
+
+.booking-form input.is-valid {
+    border-color: var(--field-success-color);
+}
+
+.field-feedback,
+.field-help {
+    min-height: 1.5em;
+    margin: -0.75rem 0 1rem;
+    font-size: 0.9rem;
+}
+
+.field-feedback:empty {
+    min-height: 0;
+}
+
+.field-feedback.is-invalid {
+    color: var(--field-error-color);
+}
+
+.field-feedback.is-valid {
+    color: var(--field-success-color);
+}
+
+.form-note {
+    margin-bottom: 1.25rem;
+    padding: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--bg-color);
+    font-size: 0.95rem;
+}
+
+.form-note strong {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: var(--primary-color);
+}
+
+.booking-form > .btn {
+    align-self: flex-start;
 }
 
 /* Lightbox Styles */

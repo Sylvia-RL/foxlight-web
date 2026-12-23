@@ -75,6 +75,62 @@ document.addEventListener('DOMContentLoaded', () => {
         };
     }
 
+    // --- Booking Form Validation ---
+    const emailInput = document.getElementById('email');
+    const emailFeedback = document.getElementById('email-feedback');
+    if (emailInput && emailFeedback) {
+        const updateEmailFeedback = () => {
+            if (!emailInput.value && !emailInput.dataset.touched) return;
+
+            emailInput.dataset.touched = 'true';
+            const isValid = emailInput.validity.valid;
+            emailInput.classList.toggle('is-valid', isValid);
+            emailInput.classList.toggle('is-invalid', !isValid);
+            emailInput.setAttribute('aria-invalid', String(!isValid));
+            emailFeedback.classList.toggle('is-valid', isValid);
+            emailFeedback.classList.toggle('is-invalid', !isValid);
+            emailFeedback.textContent = isValid
+                ? 'Email address format looks valid.'
+                : emailInput.validity.valueMissing
+                    ? 'Please enter your email address.'
+                    : 'Please enter a valid email address.';
+        };
+
+        emailInput.addEventListener('input', updateEmailFeedback);
+        emailInput.addEventListener('blur', () => {
+            emailInput.dataset.touched = 'true';
+            updateEmailFeedback();
+        });
+    }
+
+    const dateInput = document.getElementById('date');
+    const dateHelp = document.getElementById('date-help');
+    if (dateInput && dateHelp) {
+        const earliestDate = new Date();
+        earliestDate.setHours(0, 0, 0, 0);
+        earliestDate.setDate(earliestDate.getDate() + 21);
+
+        const minDate = [
+            earliestDate.getFullYear(),
+            String(earliestDate.getMonth() + 1).padStart(2, '0'),
+            String(earliestDate.getDate()).padStart(2, '0')
+        ].join('-');
+        dateInput.min = minDate;
+        dateHelp.textContent = `Choose ${earliestDate.toLocaleDateString(undefined, {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        })} or later (at least three weeks from today).`;
+
+        dateInput.addEventListener('input', () => {
+            dateInput.setCustomValidity(
+                dateInput.validity.rangeUnderflow
+                    ? 'Please choose a date at least three weeks from today.'
+                    : ''
+            );
+        });
+    }
+
     // --- Portfolio Logic ---
     const portfolioGrid = document.getElementById('portfolio-grid');
     const lightbox = document.getElementById('lightbox');
