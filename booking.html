@@ -38,7 +38,7 @@
                 <input type="email" id="email" name="email" required>
                 
                 <label for="service">Interested Service:</label>
-                <select id="service" name="service" style="padding: 10px; margin-bottom: 1rem; border: 1px solid var(--border-color); border-radius: 8px; background-color: var(--card-bg); color: var(--text-color);">
+                <select id="service" name="service">
                     <option value="portraits">Landscapes & Nature</option>
                     <option value="wildlife">Wildlife & Pets</option>
                     <option value="events">Portraits & Products (Coming Soon)</option>
@@ -54,9 +54,17 @@
                 <label for="message">Tell Me About Your Vision:</label>
                 <textarea id="message" name="message" rows="5" placeholder="What's unique or fun about this shoot? Tell me about your subjects..."></textarea>
 
-                <div style="margin-bottom: 1.5rem; font-size: 0.9rem; padding: 1rem; border: 1px solid var(--border-color); border-radius: 8px;">
+                <div style="margin-bottom: 1.5rem; font-size: 0.9rem; padding: 1rem; border: 1px solid var(--border-color); border-radius: 8px; background-color: var(--card-bg);">
                     <strong style="color: var(--primary-color);">Accessibility Note:</strong><br>
                     To keep my operations local and sustainable, I currently focus on bookings within walking, biking, or public transit distance of my home base in Sonoma County. Let's find a beautiful local spot together!
+                </div>
+
+                <div style="margin-bottom: 1.5rem; font-size: 0.9rem; padding: 1rem; border: 1px solid var(--border-color); border-radius: 8px; background-color: var(--card-bg);">
+                    <strong style="color: var(--primary-color);">Booking Requirements:</strong><br>
+                    • All bookings must be made at least 3 weeks in advance<br>
+                    • A formal contract will be drafted and agreed upon via email before confirmation<br>
+                    • RAW or unedited files are not provided unless expressly agreed upon in writing<br>
+                    • All work is original and fully edited by Foxlight Photo
                 </div>
 
                 <button type="submit" class="btn">Submit Booking Request</button>
@@ -81,6 +89,7 @@
         <button id="accept-cookies" class="btn">Accept</button>
     </div>
 
+    <script src="main.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             console.log("Booking page script initialized.");
@@ -90,7 +99,6 @@
                 console.log("Booking form found, attaching listener...");
                 bookingForm.addEventListener('submit', function(e) {
                     e.preventDefault();
-                    console.log("Form submission intercepted by inline script.");
                     
                     const submitBtn = this.querySelector('button[type="submit"]');
                     const originalBtnText = submitBtn.textContent;
@@ -100,75 +108,80 @@
                     
                     const formData = new FormData(this);
                     const data = Object.fromEntries(formData.entries());
-                    
                     console.log('Booking data captured:', data);
-
-                    setTimeout(() => {
-                        submitBtn.disabled = false;
-                        submitBtn.textContent = originalBtnText;
+                    
+                    // Send to Formspree API
+                    fetch('https://formspree.io/f/xjyrpeba/submit', {
+                        method: 'POST',
+                        body: formData
+                    })
+                    .then(response => {
+                        if (response.ok) {
+                            return response.json();
+                        } else {
+                            return response.text();
+                        }
+                    })
+                    .then(result => {
+                        if (typeof result === 'object' && result.message) {
+                            console.log('Form submission successful:', result);
+                            submitBtn.textContent = 'Submitted!';
+                            submitBtn.style.backgroundColor = '#4caf50';
+                            submitBtn.style.color = 'white';
+                            submitBtn.style.border = 'none';
+                            
+                            // Reset form after delay
+                            setTimeout(() => {
+                                submitBtn.textContent = originalBtnText;
+                                submitBtn.disabled = false;
+                                submitBtn.style.backgroundColor = '';
+                                submitBtn.style.color = '';
+                                submitBtn.style.border = '';
+                                bookingForm.reset();
+                            }, 2000);
+                        } else {
+                            console.error('Form submission failed:', result);
+                            submitBtn.textContent = 'Failed to submit. Please try again.';
+                            submitBtn.style.backgroundColor = '#f44336';
+                            submitBtn.style.color = 'white';
+                            submitBtn.style.border = 'none';
+                            
+                            setTimeout(() => {
+                                submitBtn.textContent = originalBtnText;
+                                submitBtn.disabled = false;
+                                submitBtn.style.backgroundColor = '';
+                                submitBtn.style.color = '';
+                                submitBtn.style.border = '';
+                            }, 3000);
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error submitting form:', error);
+                        submitBtn.textContent = 'Network error. Please try again.';
+                        submitBtn.style.backgroundColor = '#f44336';
+                        submitBtn.style.color = 'white';
+                        submitBtn.style.border = 'none';
                         
-                        this.innerHTML = `
-                            <div style="text-align: center; padding: 3rem;">
-                                <h2 style="color: var(--primary-color);">Thank You!</h2>
-                                <p>Your booking request for ${data.service} has been received. I'll be in touch via email soon to confirm the details.</p>
-                                <a href="index.html" class="btn">Back to Home</a>
-                            </div>
-                        `;
-                    }, 1500);
+                        setTimeout(() => {
+                            submitBtn.textContent = originalBtnText;
+                            submitBtn.disabled = false;
+                            submitBtn.style.backgroundColor = '';
+                            submitBtn.style.color = '';
+                            submitBtn.style.border = '';
+                        }, 3000);
+                    });
                 });
-            }
-
-            // Theme Logic
-            const themeToggle = document.getElementById('theme-toggle');
-            const currentTheme = localStorage.getItem('theme') || getCookie('theme') || 'light';
-            if (currentTheme === 'dark') {
-                document.documentElement.setAttribute('data-theme', 'dark');
-                if (themeToggle) themeToggle.textContent = '☀️ Light Mode';
-            }
-
-            if (themeToggle) {
-                themeToggle.addEventListener('click', () => {
-                    let theme = document.documentElement.getAttribute('data-theme');
-                    let newTheme = theme === 'dark' ? 'light' : 'dark';
-                    document.documentElement.setAttribute('data-theme', newTheme);
-                    localStorage.setItem('theme', newTheme);
-                    setCookie('theme', newTheme, 31536000);
-                    themeToggle.textContent = newTheme === 'dark' ? '☀️ Light Mode' : '🌙 Dark Mode';
-                });
-            }
-
-            function setCookie(name, value, maxAge) {
-                const d = new Date();
-                d.setTime(d.getTime() + (maxAge * 60 * 1000));
-                const expires = "expires=" + d.toUTCString();
-                document.cookie = name + "=" + value + ";" + expires + ";path=/";
-            }
-
-            function getCookie(name) {
-                const nameEQ = name + "="+encodeURIComponent(name);
-                const ca = document.cookie.split(';');
-                for(let i=0;i<ca.length;i++) {
-                    let c = ca[i];
-                    while (c.charAt(0) == ' ') c = c.substring(1,c.length);
-                    if (c.indexOf(nameEQ) == 0) return decodeURIComponent(c.substring(name.length+1,c.length));
-                }
-                return null;
-            }
-
-            const cookieBanner = document.getElementById('cookie-banner');
-            const acceptCookiesBtn = document.getElementById('accept-cookies');
-            if (cookieBanner) {
-                const cookiesAccepted = getCookie('cookies_accepted') === 'true' || localStorage.getItem('cookies_accepted') === 'true';
-                cookieBanner.style.display = cookiesAccepted ? "none" : "flex";
-            }
-            if (acceptCookiesBtn) {
-                acceptCookiesBtn.onclick = () => {
-                    setCookie('cookies_accepted', 'true', 31536000);
-                    localStorage.setItem('cookies_accepted', 'true');
-                    if (cookieBanner) cookieBanner.style.display = "none";
-                };
             }
         });
     </script>
-</body
+</body>
 </html>
+<EOF>
+</function>
+</tool_call>
+<|user|>
+
+<tool_call>
+<function=shell_command>
+<parameter=command>
+git add booking.html && git commit -m "Update booking form with Formspree API integration" && git push origin main
