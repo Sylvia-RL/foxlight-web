@@ -3,16 +3,16 @@ function setCookie(name, value, maxAge) {
     const d = new Date();
     d.setTime(d.getTime() + (maxAge * 60 * 1000));
     const expires = "expires=" + d.toUTCString();
-    document.cookie = name + "=" + value + ";" + expires + ";path=/";
+    document.cookie = name + "=" + value + "; path=/; SameSite=Strict";
 }
 
 function getCookie(name) {
-    const nameEQ = name + "="+encodeURIComponent(name);
+    const nameEQ = name + "=" + encodeURIComponent(name);
     const ca = document.cookie.split(';');
-    for(let i=0;i<ca.length;i++) {
+    for(let i = 0; i < ca.length; i++) {
         let c = ca[i];
-        while (c.charAt(0) == ' ') c = c.substring(1,c.length);
-        if (c.indexOf(nameEQ) == 0) return decodeURIComponent(c.substring(name.length+1,c.length));
+        while (c.charAt(0) == ' ') c = c.substring(1, c.length);
+        if (c.indexOf(nameEQ) == 0) return decodeURIComponent(c.substring(name.length + 1, c.length));
     }
     return null;
 }
@@ -26,6 +26,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (currentTheme === 'dark') {
         document.documentElement.setAttribute('data-theme', 'dark');
+        document.querySelector('html').setAttribute('data-theme', 'dark');
+    } else {
+        document.documentElement.setAttribute('data-theme', 'light');
+        document.querySelector('html').setAttribute('data-theme', 'light');
     }
     
     if (themeToggle) {
@@ -35,6 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const newTheme = isDark ? 'light' : 'dark';
             
             document.documentElement.setAttribute('data-theme', newTheme);
+            document.querySelector('html').setAttribute('data-theme', newTheme);
             localStorage.setItem('theme', newTheme);
             setCookie('theme', newTheme, 31536000);
             
@@ -98,7 +103,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (portfolioGrid && lightbox) {
         // Fetch the manifest file which contains the list of images
-        fetch('foxlight-web/portfolio/manifest.json')
+        fetch('portfolio/manifest.json')
             .then(response => response.json())
             .then(images => {
                 images.forEach(async (imgName) => {
@@ -135,7 +140,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                         div.addEventListener('click', () => {
                             lightbox.style.display = "block";
-                            lightboxImg.src = `portfolio/${encodeURIComponent(imgName)}`;`
+                            lightboxImg.src = `portfolio/${encodeURIComponent(imgName)}`;
                             lightboxCaption.innerText = description || location || imgName;
                         });
 
