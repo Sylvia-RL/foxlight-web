@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Photography Session | Foxlight Photo</title>
+<meta name="description" content="Book your photography session in Sonoma County with Foxlight Photo. Specialized in nature, wildlife, and unique creative storytelling.">
+<meta property="og:title" content="Book a Session | Foxlight Photo">
+<meta property="og:description" content="Book your photography session in Sonoma County with Foxlight Photo.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="light">
+    <header>
+        <div class="logo">Foxlight Photo</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="portfolio.html">Portfolio</a></li>
+                <li><a href="booking.html">Booking</a></li>
+                <li><a href="privacy.html">Legal</a></li>
+            </ul>
+        </nav>
+        <button id="theme-toggle">🌙 Dark Mode</button>
+    </header>
+
+    <main class="container">
+        <section>
+            <h1 style="color: var(--primary-color);">Book Your Session</h1>
+            <p>Fill out the form below, and I'll get back to you within 48 hours to discuss your vision and schedule a date.</p>
+            
+            <form id="booking-form">
+                <label for="name">Full Name:</label>
+                <input type="text" id="name" name="name" required>
+                
+                <label for="email">Email Address:</label>
+                <input type="email" id="email" name="email" required>
+                
+                <label for="service">Interested Service:</label>
+                <select id="service" name="service" style="padding: 10px; margin-bottom: 1rem; border: 1px solid var(--border-color); border-radius: 8px; background-color: var(--card-bg); color: var(--text-color);">
+                    <option value="portraits">Landscapes & Nature</option>
+                    <option value="wildlife">Wildlife & Pets</option>
+                    <option value="events">Portraits & Products (Coming Soon)</option>
+                    <option value="other">Other / Custom</option>
+                </select>
+
+                <label for="date">Preferred Date:</label>
+                <input type="date" id="date" name="date" required>
+
+                <label for="message">Tell Me About Your Vision:</label>
+                <textarea id="message" name="message" rows="5" placeholder="What's unique or fun about this shoot? Tell me about your subjects..."></textarea>
+
+                <div style="margin-bottom: 1.5rem; font-size: 0.9rem; padding: 1rem; border: 1px solid var(--border-color); border-radius: 8px;">
+                    <strong style="color: var(--primary-color);">Accessibility Note:</strong><br>
+                    To keep my operations local and sustainable, I currently focus on bookings within walking, biking, or public transit distance of my home base in Sonoma County. Let's find a beautiful local spot together!
+                </div>
+
+                <button type="submit" class="btn">Submit Booking Request</button>
+            </form>
+        </section>
+    </main>
+
+    <footer style="margin-top: 4rem; border-top: 1px solid var(--border-color); text-align: center; padding: 2rem;">
+        <p>&copy; 2026 Foxlight Photo. All rights reserved.</p>
+        <p style="font-size: 0.8rem; opacity: 0.7;">Themes based on Catppuccin</p>
+        <div class="footer-links">
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="privacy.html">TOS</a>
+            <span style="margin: 0 10px;">|</span>
+            <a href="mailto:SylviaRoseLaskey@proton.me">Contact: SylviaRoseLaskey@proton.me</a>
+        </div>
+    </footer>
+
+    <!-- Cookie Banner -->
+    <div id="cookie-banner" class="cookie-banner">
+        <p>We use cookies to enhance your experience. By continuing to browse, you agree to our use of cookies.</p>
+        <button id="accept-cookies" class="btn">Accept</button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log("Booking page script initialized.");
+
+            const bookingForm = document.getElementById('booking-form');
+            if (bookingForm) {
+                console.log("Booking form found, attaching listener...");
+                bookingForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    console.log("Form submission intercepted by inline script.");
+                    
+                    const submitBtn = this.querySelector('button[type="submit"]');
+                    const originalBtnText = submitBtn.textContent;
+                    
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = 'Sending...';
+                    
+                    const formData = new FormData(this);
+                    const data = Object.fromEntries(formData.entries());
+                    
+                    console.log('Booking data captured:', data);
+
+                    setTimeout(() => {
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = originalBtnText;
+                        
+                        this.innerHTML = `
+                            <div style="text-align: center; padding: 3rem;">
+                                <h2 style="color: var(--primary-color);">Thank You!</h2>
+                                <p>Your booking request for ${data.service} has been received. I'll be in touch via email soon to confirm the details.</p>
+                                <a href="index.html" class="btn">Back to Home</a>
+                            </div>
+                        `;
+                    }, 1500);
+                });
+            }
+
+            // Theme Logic
+            const themeToggle = document.getElementById('theme-toggle');
+            const currentTheme = localStorage.getItem('theme') || getCookie('theme') || 'light';
+            if (currentTheme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                if (themeToggle) themeToggle.textContent = '☀️ Light Mode';
+            }
+
+            if (themeToggle) {
+                themeToggle.addEventListener('click', () => {
+                    let theme = document.documentElement.getAttribute('data-theme');
+                    let newTheme = theme === 'dark' ? 'light' : 'dark';
+                    document.documentElement.setAttribute('data-theme', newTheme);
+                    localStorage.setItem('theme', newTheme);
+                    setCookie('theme', newTheme, 31536000);
+                    themeToggle.textContent = newTheme === 'dark' ? '☀️ Light Mode' : '🌙 Dark Mode';
+                });
+            }
+
+            function setCookie(name, value, maxAge) {
+                const d = new Date();
+                d.setTime(d.getTime() + (maxAge * 60 * 1000));
+                const expires = "expires=" + d.toUTCString();
+                document.cookie = name + "=" + value + ";" + expires + ";path=/";
+            }
+
+            function getCookie(name) {
+                const nameEQ = name + "="+encodeURIComponent(name);
+                const ca = document.cookie.split(';');
+                for(let i=0;i<ca.length;i++) {
+                    let c = ca[i];
+                    while (c.charAt(0) == ' ') c = c.substring(1,c.length);
+                    if (c.indexOf(nameEQ) == 0) return decodeURIComponent(c.substring(name.length+1,c.length));
+                }
+                return null;
+            }
+
+            const cookieBanner = document.getElementById('cookie-banner');
+            const acceptCookiesBtn = document.getElementById('accept-cookies');
+            if (cookieBanner) {
+                const cookiesAccepted = getCookie('cookies_accepted') === 'true' || localStorage.getItem('cookies_accepted') === 'true';
+                cookieBanner.style.display = cookiesAccepted ? "none" : "flex";
+            }
+            if (acceptCookiesBtn) {
+                acceptCookiesBtn.onclick = () => {
+                    setCookie('cookies_accepted', 'true', 31536000);
+                    localStorage.setItem('cookies_accepted', 'true');
+                    if (cookieBanner) cookieBanner.style.display = "none";
+                };
+            }
+        });
+    </script>
+</body
+</html>

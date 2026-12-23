@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="576" height="576" viewBox="0 0 576 576">
+  <title>Artboard 1</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <g>
+      <path d="M105.164 2.603 L470.835 2.603 C527.479 2.603 573.397 48.521 573.397 105.164 L573.397 470.835 C573.397 527.479 527.479 573.397 470.835 573.397 L105.164 573.397 C48.521 573.397 2.603 527.479 2.603 470.835 L2.603 105.164 C2.603 48.521 48.521 2.603 105.164 2.603 Z" fill="#726080" stroke="#000000" stroke-width="4" stroke-miterlimit="10"/>
+      <path d="M93.501 140.087 L482.499 140.087 C511.672 140.087 535.322 163.737 535.322 192.91 L535.322 383.092 C535.322 412.265 511.672 435.914 482.499 435.914 L93.501 435.914 C64.328 435.914 40.678 412.265 40.678 383.092 L40.678 192.91 C40.678 163.737 64.328 140.087 93.501 140.087 Z" fill="#330059" stroke="#662d91" stroke-width="16" stroke-miterlimit="10"/>
+      <rect x="99.365" y="93.377" width="97.012" height="46.71" fill="#330059" stroke="#662d91" stroke-width="16" stroke-miterlimit="10"/>
+      <circle cx="288" cy="288" r="123.66" fill="none" stroke="#662d91" stroke-width="16" stroke-miterlimit="10"/>
+      <line x1="40.678" y1="192.91" x2="208.443" y2="192.91" fill="none" stroke="#662d91" stroke-width="16" stroke-miterlimit="10"/>
+      <line x1="367.897" y1="192.91" x2="535.322" y2="192.91" fill="none" stroke="#662d91" stroke-width="16" stroke-miterlimit="10"/>
+      <circle cx="288" cy="288" r="81.261" fill="#4d4d4d" stroke="#662d91" stroke-width="16" stroke-miterlimit="10"/>
+    </g>
+  </g>
+</svg>

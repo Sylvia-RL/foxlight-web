@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Foxlight Photo - Sonoma County Nature & Wildlife</title>
+<meta name="description" content="Explore the portfolio of Foxlight Photo, featuring vibrant landscapes and wildlife captured across Sonoma County.">
+<meta property="og:title" content="Portfolio | Foxlight Photo">
+<meta property="og:description" content="Explore the portfolio of Foxlight Photo, featuring vibrant landscapes and wildlife captured across Sonoma County.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="light">
+    <header>
+        <div class="logo">Foxlight Photo</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="portfolio.html">Portfolio</a></li>
+                <li><a href="booking.html">Booking</a></li>
+                <li><a href="privacy.html">Legal</a></li>
+            </ul>
+        </nav>
+        <button id="theme-toggle">🌙 Dark Mode</button>
+    </header>
+
+    <main class="container">
+        <section>
+            <h1>Portfolio</h1>
+            <p>Explore a collection of moments captured across Sonoma County.</p>
+        </section>
+
+        <div id="portfolio-grid" class="portfolio-grid">
+            <!-- Loaded via main.js -->
+        </div>
+    </main>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="modal">
+        <span class="close-modal">&times;</span>
+        <img class="modal-content" id="lightbox-img">
+        <div id="lightbox-caption" class="caption"></div>
+    </div>
+
+    <footer style="margin-top: 4rem; border-top: 1px solid var(--border-color); text-align: center;">
+        <p>&copy; 2026 Foxlight Photo. All rights reserved.</p>
+        <p style="font-size: 0.8rem; opacity: 0.7;">Themes based on Catppuccin</p>
+        <div class="footer-links">
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="privacy.html">TOS</a>
+            <span style="margin: 0 10px;">|</span>
+            <a href="mailto:SylviaRoseLaskey@proton.me">Contact: SylviaRoseLaskey@proton.me</a>
+        </div>
+    </footer>
+
+    <!-- Cookie Banner -->
+    <div id="cookie-banner" class="cookie-banner">
+        <p>We use cookies to enhance your experience. By continuing to browse, you agree to our use of cookies.</p>
+        <button id="accept-cookies" class="btn">Accept</button>
+    </div>
+
+    <script src="main.js"></script>
+</body
+</html>
