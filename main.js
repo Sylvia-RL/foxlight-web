@@ -103,7 +103,7 @@ document.addEventListener('DOMContentLoaded', () => {
             .then(images => {
                 images.forEach(async (imgName) => {
                     try {
-                        const response = await fetch(`foxlight-web/portfolio/${encodeURIComponent(imgName)}.json`);
+                        const response = await fetch(`portfolio/${encodeURIComponent(imgName)}.json`);
                         const metadata = await response.json();
                         
                         const div = document.createElement('div');
@@ -127,7 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         }
 
                         div.innerHTML = `
-                            <img src="foxlight-web/portfolio/${encodeURIComponent(imgName)}" alt="${description || imgName}" class="portfolio-img">
+                            <img src="portfolio/${encodeURIComponent(imgName)}" alt="${description || imgName}" class="portfolio-img">
                             <div class="portfolio-info">
                                 ${infoHtml}
                             </div>
@@ -135,7 +135,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                         div.addEventListener('click', () => {
                             lightbox.style.display = "block";
-                            lightboxImg.src = `foxlight-web/portfolio/${encodeURIComponent(imgName)}`;
+                            lightboxImg.src = `portfolio/${encodeURIComponent(imgName)}`;`
                             lightboxCaption.innerText = description || location || imgName;
                         });
 
