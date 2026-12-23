@@ -28,11 +28,14 @@
     <main class="container">
         <section>
             <h1 style="color: var(--primary-color);">Book Your Session</h1>
-            <p>Fill out the form below, and I'll get back to you within 48 hours to discuss your vision and schedule a date.</p>
+            <p>Send an inquiry below and I’ll usually reply within 48 hours to discuss your vision, access needs, availability, and possible locations. Sending this form does not reserve a date or create a booking.</p>
             
-            <form id="booking-form" action="https://formspree.io/f/xjyrpeba/submit" method="post">
+            <form id="booking-form" action="https://formspree.io/f/xjyrpeba" method="post">
                 <label for="name">Full Name:</label>
                 <input type="text" id="name" name="name" required>
+
+                <label for="pronouns">Name to use or pronouns (optional):</label>
+                <input type="text" id="pronouns" name="pronouns" autocomplete="off">
                 
                 <label for="email">Email Address:</label>
                 <input type="email" id="email" name="email" required>
@@ -54,17 +57,17 @@
                 <label for="message">Tell Me About Your Vision:</label>
                 <textarea id="message" name="message" rows="5" placeholder="What's unique or fun about this shoot? Tell me about your subjects..."></textarea>
 
+                <label for="access-needs">Access, sensory, or communication preferences (optional):</label>
+                <textarea id="access-needs" name="access-needs" rows="3" placeholder="Share only what would help us plan. No diagnosis or explanation is needed."></textarea>
+
                 <div style="margin-bottom: 1.5rem; font-size: 0.9rem; padding: 1rem; border: 1px solid var(--border-color); border-radius: 8px; background-color: var(--card-bg);">
-                    <strong style="color: var(--primary-color);">Accessibility Note:</strong><br>
-                    To keep my operations local and sustainable, I currently focus on bookings within walking, biking, or public transit distance of my home base in Sonoma County. Let's find a beautiful local spot together!
+                    <strong style="color: var(--primary-color);">Access and location:</strong><br>
+                    I work within Sonoma County at locations I can reach by walking, bicycle, or public transportation. Please suggest a location or transit-accessible area; we’ll confirm that the route, site access, and any permits work before booking. You’re welcome to share access needs or communication preferences, but don’t need to disclose a diagnosis.
                 </div>
 
                 <div style="margin-bottom: 1.5rem; font-size: 0.9rem; padding: 1rem; border: 1px solid var(--border-color); border-radius: 8px; background-color: var(--card-bg);">
-                    <strong style="color: var(--primary-color);">Booking Requirements:</strong><br>
-                    • All bookings must be made at least 3 weeks in advance<br>
-                    • A formal contract will be drafted and agreed upon via email before confirmation<br>
-                    • RAW or unedited files are not provided unless expressly agreed upon in writing<br>
-                    • All work is original and fully edited by Foxlight Photo
+                    <strong style="color: var(--primary-color);">Booking policy:</strong><br>
+                    Requests must be made at least three weeks ahead. A date is confirmed only after we agree to the session details in writing by email; no deposit is requested or accepted before then. The written agreement will cover the price, any payment or retainer, cancellation/rescheduling terms, included images, and delivery timing. If I need to change an outdoor session because conditions or access are unsafe or impractical, I’ll discuss another location or date without an added rescheduling fee. RAW or unedited files are not included unless we expressly agree in writing. See the <a href="terms.html#booking-policy">full booking terms</a> and <a href="privacy.html">Privacy Policy</a>.
                 </div>
 
                 <button type="submit" class="btn">Submit Booking Request</button>
@@ -85,19 +88,10 @@
 
     <!-- Cookie Banner -->
     <div id="cookie-banner" class="cookie-banner">
-        <p>We use cookies to enhance your experience. By continuing to browse, you agree to our use of cookies.</p>
-        <button id="accept-cookies" class="btn">Accept</button>
+        <p>This site saves your theme and notice preferences in your browser. It does not use advertising or analytics cookies.</p>
+        <button id="accept-cookies" class="btn">Got it</button>
     </div>
 
     <script src="main.js"></script>
 </body>
 </html>
-<EOF>
-</function>
-</tool_call>
-<|user|>
-
-<tool_call>
-<function=shell_command>
-<parameter=command>
-git add booking.html && git commit -m "Update booking form with Formspree action attribute" && git push origin main

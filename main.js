@@ -1,18 +1,22 @@
 // Helper functions for Cookies
-function setCookie(name, value, maxAge) {
-    const d = new Date();
-    d.setTime(d.getTime() + (maxAge * 60 * 1000));
-    const expires = "expires=" + d.toUTCString();
-    document.cookie = name + "=" + value + "; path=/; SameSite=Strict";
+function setCookie(name, value, maxAgeSeconds) {
+    const secure = window.location.protocol === 'https:' ? '; Secure' : '';
+    document.cookie = `${encodeURIComponent(name)}=${encodeURIComponent(value)}; Max-Age=${maxAgeSeconds}; Path=/; SameSite=Lax${secure}`;
 }
 
 function getCookie(name) {
-    const nameEQ = name + "=" + encodeURIComponent(name);
-    const ca = document.cookie.split(';');
-    for(let i = 0; i < ca.length; i++) {
-        let c = ca[i];
-        while (c.charAt(0) == ' ') c = c.substring(1, c.length);
-        if (c.indexOf(nameEQ) == 0) return decodeURIComponent(c.substring(name.length + 1, c.length));
+    const namePrefix = `${encodeURIComponent(name)}=`;
+    const cookies = document.cookie.split(';');
+    for (let i = 0; i < cookies.length; i++) {
+        const cookie = cookies[i].trim();
+        if (cookie.indexOf(namePrefix) === 0) {
+            try {
+                return decodeURIComponent(cookie.substring(namePrefix.length));
+            } catch (error) {
+                if (error instanceof URIError) return null;
+                throw error;
+            }
+        }
     }
     return null;
 }
@@ -69,35 +73,6 @@ document.addEventListener('DOMContentLoaded', () => {
             localStorage.setItem('cookies_accepted', 'true');
             if (cookieBanner) cookieBanner.style.display = "none";
         };
-    }
-
-    // --- Booking Form Logic ---
-    const bookingForm = document.getElementById('booking-form');
-    if (bookingForm) {
-        bookingForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const submitBtn = bookingForm.querySelector('button[type="submit"]');
-            const originalBtnText = submitBtn.textContent;
-            
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'Sending...';
-            
-            const formData = new FormData(bookingForm);
-            const data = Object.fromEntries(formData.entries());
-            console.log('Booking data:', data);
-
-            setTimeout(() => {
-                submitBtn.disabled = false;
-                submitBtn.textContent = originalBtnText;
-                bookingForm.innerHTML = `
-                    <div style="text-align: center; padding: 3rem;">
-                        <h2 style="color: var(--primary-color);">Thank You!</h2>
-                        <p>Your booking request for ${data.service} has been received. I'll be in touch via email soon to confirm the details.</p>
-                        <a href="index.html" class="btn">Back to Home</a>
-                    </div>
-                `;
-            }, 1500);
-        });
     }
 
     // --- Portfolio Logic ---
