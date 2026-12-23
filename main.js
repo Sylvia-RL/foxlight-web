@@ -98,12 +98,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (portfolioGrid && lightbox) {
         // Fetch the manifest file which contains the list of images
-        fetch('portfolio/manifest.json')
+        fetch('foxlight-web/portfolio/manifest.json')
             .then(response => response.json())
             .then(images => {
                 images.forEach(async (imgName) => {
                     try {
-                        const response = await fetch(`portfolio/${encodeURIComponent(imgName)}.json`);
+                        const response = await fetch(`foxlight-web/portfolio/${encodeURIComponent(imgName)}.json`);
                         const metadata = await response.json();
                         
                         const div = document.createElement('div');
@@ -127,7 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         }
 
                         div.innerHTML = `
-                            <img src="portfolio/${encodeURIComponent(imgName)}" alt="${description || imgName}" class="portfolio-img">
+                            <img src="foxlight-web/portfolio/${encodeURIComponent(imgName)}" alt="${description || imgName}" class="portfolio-img">
                             <div class="portfolio-info">
                                 ${infoHtml}
                             </div>
@@ -135,7 +135,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                         div.addEventListener('click', () => {
                             lightbox.style.display = "block";
-                            lightboxImg.src = `portfolio/${encodeURIComponent(imgName)}`;
+                            lightboxImg.src = `foxlight-web/portfolio/${encodeURIComponent(imgName)}`;
                             lightboxCaption.innerText = description || location || imgName;
                         });
 
