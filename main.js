@@ -27,9 +27,15 @@ document.addEventListener('DOMContentLoaded', () => {
     if (currentTheme === 'dark') {
         document.documentElement.setAttribute('data-theme', 'dark');
         document.querySelector('html').setAttribute('data-theme', 'dark');
+        themeToggle.style.borderColor = 'var(--border-color)';
+        themeToggle.style.color = 'var(--text-color)';
+        themeToggle.style.backgroundColor = 'var(--card-bg)';
     } else {
         document.documentElement.setAttribute('data-theme', 'light');
         document.querySelector('html').setAttribute('data-theme', 'light');
+        themeToggle.style.borderColor = 'var(--border-color)';
+        themeToggle.style.color = 'var(--text-color)';
+        themeToggle.style.backgroundColor = 'var(--card-bg)';
     }
     
     if (themeToggle) {
